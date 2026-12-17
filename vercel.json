@@ -7,7 +7,8 @@
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.7.3"
-    }
+    },
+    "api/debug.php": { "runtime": "vercel-php@0.7.3" }
   },
   "routes": [
     {
@@ -28,6 +29,7 @@
     {
       "src": "/(.*)",
       "dest": "/api/index.php"
-    }
+    },
+    { "src": "^/debug$", "dest": "/api/debug.php" }
   ]
 }
