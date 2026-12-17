@@ -17,4 +17,17 @@ require __DIR__.'/../vendor/autoload.php';
 /** @var Application $app */
 $app = require_once __DIR__.'/../bootstrap/app.php';
 
+// TEMPORARY APP_KEY DIAGNOSTICS
+$key = $app['config']->get('app.key');
+
+error_log('APP_KEY exists: '.(empty($key) ? 'NO' : 'YES'));
+
+error_log('APP_KEY decoded length: '.strlen(
+    str_starts_with($key ?? '', 'base64:')
+        ? (base64_decode(substr($key, 7)) ?: '')
+        : ($key ?? '')
+));
+
+error_log('APP_CIPHER: '.$app['config']->get('app.cipher'));
+
 $app->handleRequest(Request::capture());
