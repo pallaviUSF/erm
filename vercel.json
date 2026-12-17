@@ -19,6 +19,10 @@
       "dest": "/api/index.php"
     },
     {
+      "src": "^/favicon\\.ico$",
+      "dest": "/favicon.ico"
+    },
+    {
       "handle": "filesystem"
     },
     {
