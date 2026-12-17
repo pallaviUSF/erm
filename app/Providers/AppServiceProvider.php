@@ -38,5 +38,17 @@ class AppServiceProvider extends ServiceProvider
                 Sanctum::$currentRequestHostPlaceholder,
             ])),
         ]);
+
+        // TEMPORARY: Diagnose Laravel encryption configuration
+        logger()->error('Laravel encryption configuration', [
+            'environment' => config('app.env'),
+            'cipher' => config('app.cipher'),
+            'key_exists' => !empty(config('app.key')),
+            'key_length' => strlen(
+                str_starts_with(config('app.key') ?? '', 'base64:')
+                    ? (base64_decode(substr(config('app.key'), 7), true) ?: '')
+                    : (config('app.key') ?? '')
+            ),
+        ]);
     }
 }
