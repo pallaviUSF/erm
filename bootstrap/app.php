@@ -21,7 +21,10 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->report(function (Throwable $e) {
-            error_log((string) $e);
-        });
+        // $exceptions->report(function (Throwable $e) {
+        //     error_log(
+        //         'LARAVEL ERROR: '.$e->getMessage()
+        //         .PHP_EOL.$e->getTraceAsString()
+        //     );
+        // });
     })->create();
