@@ -4,7 +4,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 
-return Application::configure(basePath: dirname(__DIR__))
+$app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
         api: __DIR__.'/../routes/api.php',
@@ -28,3 +28,16 @@ return Application::configure(basePath: dirname(__DIR__))
         //     );
         // });
     })->create();
+
+
+    $key = config('app.key');
+
+    error_log('APP_KEY prefix: '.substr($key ?? '', 0, 7));
+
+    error_log('APP_KEY decoded length: '.strlen(
+        str_starts_with($key ?? '', 'base64:')
+            ? (base64_decode(substr($key, 7), true) ?: '')
+            : ($key ?? '')
+    ));
+
+    return $app;
