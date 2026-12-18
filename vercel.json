@@ -2,16 +2,15 @@
   "version": 2,
   "framework": null,
   "buildCommand": "npm run build",
+  "outputDirectory": "public",
   "functions": {
     "api/index.php": {
-      "runtime": "vercel-php@0.7.3",
-      "includeFiles": "{public/**,resources/views/**,config/**,routes/**,app/**,bootstrap/**,database/**,vendor/**}"
+      "runtime": "vercel-php@0.7.3"
     }
   },
   "routes": [
-    { "src": "^/build/(.*)$", "dest": "/public/build/$1" },
-    { "src": "^/favicon\\.ico$", "dest": "/public/favicon.ico" },
-    { "src": "^/robots\\.txt$", "dest": "/public/robots.txt" },
+    { "src": "^/build/(.*)$", "dest": "/build/$1" },
+    { "src": "^/favicon\\.ico$", "dest": "/favicon.ico" },
     { "src": "/(.*)", "dest": "/api/index.php" }
   ],
   "env": {
