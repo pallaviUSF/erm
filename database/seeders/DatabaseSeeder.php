@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'System Administrator',
                 'first_name' => 'System',
                 'last_name' => 'Administrator',
-                'password' => 'admin@123',
+                'password' => 'Admin@123',
                 'role' => 'admin',
                 'status' => 'active',
                 'phone' => '+1 (555) 019-2834',
