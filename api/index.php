@@ -18,11 +18,19 @@ foreach ([
     'VIEW_COMPILED_PATH'   => "$storage/framework/views",
 ] as $k => $v) { $_ENV[$k] = $v; putenv("$k=$v"); }
 
-try {
-    require __DIR__ . '/../public/index.php';
-} catch (Throwable $e) {
-    http_response_code(500);
-    echo '<pre>' . get_class($e) . ': ' . $e->getMessage() . "\n"
-       . $e->getFile() . ':' . $e->getLine() . "\n\n"
-       . $e->getTraceAsString();
+if (isset($_GET['debug'])) {
+    try {
+        require __DIR__ . '/../vendor/autoload.php';
+        $app = require __DIR__ . '/../bootstrap/app.php';
+        $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+        echo '<pre>';
+        echo $app->bound('view') ? "view: BOUND\n" : "view: NOT BOUND\n";
+        echo "Loaded providers:\n" . implode("\n", array_keys($app->getLoadedProviders()));
+    } catch (Throwable $e) {
+        echo '<pre>' . get_class($e) . ': ' . $e->getMessage() . "\n"
+           . $e->getFile() . ':' . $e->getLine();
+    }
+    exit;
 }
+
+require __DIR__ . '/../public/index.php';
